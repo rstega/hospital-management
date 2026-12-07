@@ -3,10 +3,7 @@ const BASE_URL =
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {}),
-    },
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });
   const data = await res.json().catch(() => ({}));
@@ -22,5 +19,5 @@ export const createDoctor = (body) =>
 export const fetchAppointments = () => request("/appointments");
 export const createAppointment = (body) =>
   request("/appointments", { method: "POST", body: JSON.stringify(body) });
-export const cancelAppointment = (id) =>
-  request(`/appointments/${id}/cancel`, { method: "PATCH" });
+export const deleteAppointment = (id) =>
+  request(`/appointments/${id}`, { method: "DELETE" });

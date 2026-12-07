@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  cancelAppointment,
+  deleteAppointment,
   createAppointment,
   createDoctor,
   fetchAppointments,
@@ -245,7 +245,7 @@ export default function App() {
   async function handleCancel(id) {
     setMessage(null);
     try {
-      const updated = await cancelAppointment(id);
+      const updated = await deleteAppointment(id);
       setAppointments((prev) =>
         prev.map((item) => (item._id === id ? updated : item))
       );
